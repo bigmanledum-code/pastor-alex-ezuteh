@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pastor Alex Ezuteh Ministries</title>
+
+    <meta name="description"
+          content="Pastor Alex Ezuteh Ministries - Equipping Saints For The Work of Ministry.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background: #f7f7f7;
+            color: #222;
+        }
+
+        /* HEADER */
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 600px;
+            background:
+                linear-gradient(rgba(23,37,84,0.78), rgba(23,37,84,0.78)),
+                url("https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #facc15;
+            color: #172554;
+            padding: 13px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn-dark {
+            background: #172554;
+            color: white;
+        }
+
+        /* GENERAL */
+        section {
+            padding: 70px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            color: #172554;
+            margin-bottom: 40px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-box {
+            padding: 30px;
+            border-radius: 12px;
+            background: #f1f5f9;
+        }
+
+        .about-box h3 {
+            color: #172554;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        /* SERVICES */
+        .services {
+            background: #eef2ff;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        /* SERMON */
+        .sermon {
+            background: white;
+        }
+
+        .sermon-box {
+            max-width: 750px;
+            margin: auto;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            background: #f8fafc;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .sermon-box h3 {
+            font-size: 28px;
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .verse {
+            font-style: italic;
+            margin: 15px 0;
+        }
+
+        /* PRAYER */
+        .prayer {
+            background: #eef2ff;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #172554;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .whatsapp-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #172554;
+            color: white;
+            text-align: center;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact-info {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .contact a {
+            color: #facc15;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 12px;
+                padding-top: 10px;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 15px;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-container">
+
+        <div class="logo">
+            Pastor Alex Ezuteh
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()">
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Ministry</a></li>
+                <li><a href="#sermons">Sermons</a></li>
+                <li><a href="#prayer">Prayer</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Pastor Alex Ezuteh Ministries</h1>
+
+        <p>
+            "Equipping Saints For The Work of Ministry"
+            <br>
+            — Ephesians 4:12
+        </p>
+
+        <a href="#sermons" class="btn">
+            Watch Sermons
+        </a>
+
+        <a href="#prayer" class="btn">
+            Submit Prayer Request
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            About The Ministry
+        </h2>
+
+        <div class="about-content">
+
+            <div class="about-box">
+
+                <h3>Welcome</h3>
+
+                <p>
+                    Welcome to Pastor Alex Ezuteh Ministries.
+                    Our mission is to raise leaders, strengthen
+                    believers, and build the Kingdom of God.
+                </p>
+
+                <br>
+
+                <p>
+                    We believe that every believer has a purpose
+                    and a role to play in God's work.
+                </p>
+
+            </div>
+
+
+            <div class="about-box">
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    To equip saints for the work of ministry,
+                    encourage spiritual growth, and help people
+                    discover and fulfill their God-given purpose.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MINISTRY -->
+<section class="services" id="services">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Our Ministry
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">🙏</div>
+
+                <h3>Prayer</h3>
+
+                <p>
+                    Join us in prayer as we seek God's presence
+                    and direction.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">📖</div>
+
+                <h3>Teaching</h3>
+
+                <p>
+                    Biblical teaching designed to strengthen
+                    your faith and understanding.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">🔥</div>
+
+                <h3>Evangelism</h3>
+
+                <p>
+                    Sharing the message of Jesus Christ and
+                    reaching people with the Gospel.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERMON -->
+<section class="sermon" id="sermons">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Latest Sermon
+        </h2>
+
+        <div class="sermon-box">
+
+            <h3>
+                The Power of Prayer
+            </h3>
+
+            <p class="verse">
+                "Pray without ceasing."
+            </p>
+
+            <p>
+                <strong>1 Thessalonians 5:17</strong>
+            </p>
+
+            <br>
+
+            <button class="btn btn-dark"
+                    onclick="watchSermon()">
+                ▶ Watch Sermon
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRAYER REQUEST -->
+<section class="prayer" id="prayer">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Submit Prayer Request 🙏
+        </h2>
+
+        <div class="form-container">
+
+            <form id="prayerForm">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Your Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Your Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Your WhatsApp Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your WhatsApp number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="request">
+                        How can we pray for you?
+                    </label>
+
+                    <textarea
+                        id="request"
+                        placeholder="Write your prayer request here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="whatsapp-btn">
+                    💬 Send Prayer Request on WhatsApp
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Contact Us
+        </h2>
+
+        <div class="contact-info">
+
+            <p>
+                📍 Port Harcourt, Nigeria
+            </p>
+
+            <p>
+                📱 WhatsApp:
+                <a href="https://wa.me/2347035752921"
+                   target="_blank">
+                    +234 703 575 2921
+                </a>
+            </p>
+
+        </div>
+
+        <a
+            href="https://wa.me/2347035752921"
+            target="_blank"
+            class="btn">
+            💬 Chat With Us on WhatsApp
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © <span id="year"></span>
+        Pastor Alex Ezuteh Ministries
+    </p>
+
+    <p>
+        Equipping Saints For The Work of Ministry
+    </p>
+
+    <p>
+        Port Harcourt, Nigeria
+    </p>
+
+</footer>
+
+
+<script>
+
+    /* MOBILE MENU */
+
+    function toggleMenu() {
+
+        const navigation =
+            document.getElementById("navigation");
+
+        navigation.classList.toggle("active");
+
+    }
+
+
+    /* PRAYER REQUEST → WHATSAPP */
+
+    document
+        .getElementById("prayerForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value;
+
+            const email =
+                document.getElementById("email").value;
+
+            const phone =
+                document.getElementById("phone").value;
+
+            const request =
+                document.getElementById("request").value;
+
+
+            const pastorNumber =
+                "2347035752921";
+
+
+            const message =
+                "🙏 NEW PRAYER REQUEST\n\n" +
+
+                "Name: " + name + "\n" +
+
+                "Email: " + email + "\n" +
+
+                "WhatsApp: " + phone + "\n\n" +
+
+                "Prayer Request:\n" +
+                request;
+
+
+            const whatsappURL =
+                "https://wa.me/" +
+                pastorNumber +
+                "?text=" +
+                encodeURIComponent(message);
+
+
+            window.open(
+                whatsappURL,
+                "_blank"
+            );
+
+        });
+
+
+    /* SERMON BUTTON */
+
+    function watchSermon() {
+
+        alert(
+            "The sermon video will be added here. You can later replace this button with your YouTube or Facebook sermon link."
+        );
+
+    }
+
+
+    /* CURRENT YEAR */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
